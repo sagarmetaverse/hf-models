@@ -9,7 +9,8 @@ if (!process.env.HF_TOKEN) {
 const client = new InferenceClient(process.env.HF_TOKEN);
 
 const image = await client.textToImage({
-    model: "stabilityai/stable-diffusion-2", 
+    provider: "auto",
+    model: "black-forest-labs/FLUX.1-dev",
     inputs: "Astronaut riding a horse",
     parameters: { num_inference_steps: 5 },
 });
